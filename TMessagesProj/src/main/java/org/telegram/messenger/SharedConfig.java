@@ -1627,7 +1627,7 @@ public class SharedConfig {
         if (devicePerformanceClass == -1) {
             devicePerformanceClass = measureDevicePerformanceClass();
         }
-        return devicePerformanceClass;
+        return PERFORMANCE_CLASS_HIGH;
     }
 
     public static int measureDevicePerformanceClass() {
