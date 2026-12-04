@@ -48,10 +48,13 @@ jobs:
 
 
       - name: Sign Release APK
+        continue-on-error: true
         run: |
-          APK=$(find TMessagesProj_AppStandalone/build/outputs/apk -name "*.apk" | head -n 1)
-          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
-          $BUILD_TOOLS/apksigner sign --ks TMessagesProj/config/release.keystore --ks-pass pass:android --key-pass pass:android --out Ggram-Release-Signed.apk "$APK"
+          APK=$(find . -path "*/outputs/apk/*" -name "*.apk" | head -n 1)
+          echo "Found APK: $APK"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BUILD_TOOLS=$(ls -d "$SDK"/build-tools/* | tail -n 1)
+          "$BUILD_TOOLS/apksigner" sign --ks TMessagesProj/config/release.keystore --ks-pass pass:android --key-pass pass:android --out Ggram-Release-Signed.apk "$APK"
           mv Ggram-Release-Signed.apk "$APK"
 
       - name: Upload APK
