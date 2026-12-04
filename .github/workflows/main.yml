@@ -51,7 +51,7 @@ jobs:
         run: |
           APK=$(find TMessagesProj_AppStandalone/build/outputs/apk -name "*.apk" | head -n 1)
           BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
-          $BUILD_TOOLS/apksigner sign --ks TMessagesProj/config/release.keystore --ks-pass pass:123456 --out Ggram-Release-Signed.apk "$APK"
+          $BUILD_TOOLS/apksigner sign --ks TMessagesProj/config/release.keystore --ks-pass pass:android --key-pass pass:android --out Ggram-Release-Signed.apk "$APK"
           mv Ggram-Release-Signed.apk "$APK"
 
       - name: Upload APK
