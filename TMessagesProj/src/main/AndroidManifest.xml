@@ -92,7 +92,7 @@
         </intent>
     </queries>
 
-    <application
+    <application android:extractNativeLibs="true"
         android:name="org.telegram.messenger.ApplicationLoader"
         android:allowBackup="true"
         android:restoreAnyVersion="true"
@@ -745,6 +745,12 @@
 
     
         <activity android:name="org.telegram.ui.LocalMusicActivity" android:label="Ggram Музыка" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+            <activity android:name="org.telegram.ui.VlessServerActivity" android:label="Ggram Сервер" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
