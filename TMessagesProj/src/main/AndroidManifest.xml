@@ -750,12 +750,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-            <activity android:name="org.telegram.ui.VlessServerActivity" android:label="Ggram Сервер" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            <activity android:name="org.telegram.ui.VlessServerActivity" android:label="Свой сервер" android:exported="false" />
     </application>
 
 </manifest>

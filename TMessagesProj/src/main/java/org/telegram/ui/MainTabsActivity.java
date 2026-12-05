@@ -395,6 +395,12 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             final GlassTabView view = tabs[index];
 
             tabs[index].setOnClickListener(v -> {
+                if (index == INDEX_CALLS) {
+                    if (getParentActivity() != null) {
+                        getParentActivity().startActivity(new android.content.Intent(getParentActivity(), LocalMusicActivity.class));
+                    }
+                    return;
+                }
                 if (viewPager.isManualScrolling() || viewPager.isTouch()) {
                     return;
                 }
