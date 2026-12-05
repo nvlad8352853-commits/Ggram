@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.utils.proxy.ProxySettings;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -94,7 +95,7 @@ public class VlessServerActivity extends Activity {
                 .putString("proxy_ip", "127.0.0.1")
                 .putInt("proxy_port", 10808)
                 .apply();
-            ConnectionsManager.setProxySettings(true, "127.0.0.1", 10808, "", "", "");
+            ConnectionsManager.setProxySettings(true, ProxySettings.builder().setType(ProxySettings.Type.SOCKS5).setAddress("127.0.0.1").setPort(10808).build());
             Toast.makeText(this, "VLESS-сервер запущен (127.0.0.1:10808)", Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(this, "Ошибка: " + e.getMessage(), Toast.LENGTH_LONG).show();
@@ -107,7 +108,7 @@ public class VlessServerActivity extends Activity {
             xrayProcess = null;
         }
         MessagesController.getGlobalMainSettings().edit().putBoolean("proxy_enabled", false).apply();
-        ConnectionsManager.setProxySettings(false, "", 0, "", "", "");
+        ConnectionsManager.setProxySettings(false, ProxySettings.EMPTY);
         Toast.makeText(this, "Сервер отключён", Toast.LENGTH_SHORT).show();
     }
 }
