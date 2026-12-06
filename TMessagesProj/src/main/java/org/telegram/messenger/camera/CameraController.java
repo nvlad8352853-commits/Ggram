@@ -716,7 +716,7 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                             } else {
                                 bitrate = 1800000;
                             }
-                            recorder.setVideoEncodingBitRate(bitrate);
+                            recorder.setVideoEncodingBitRate(Math.max(bitrate, 12000000));
                             recorder.setVideoSize(pictureSize.getWidth(), pictureSize.getHeight());
                             recorder.setOnInfoListener(CameraController.this);
                             recorder.prepare();

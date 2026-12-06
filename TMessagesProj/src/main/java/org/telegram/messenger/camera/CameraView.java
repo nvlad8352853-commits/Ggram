@@ -3019,7 +3019,7 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 MediaFormat format = MediaFormat.createVideoFormat(outputMimeType, videoWidth, videoHeight);
 
                 format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
-                format.setInteger(MediaFormat.KEY_BIT_RATE, videoBitrate);
+                format.setInteger(MediaFormat.KEY_BIT_RATE, Math.max(videoBitrate, 12000000));
                 format.setInteger(MediaFormat.KEY_FRAME_RATE, FRAME_RATE);
                 format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, IFRAME_INTERVAL);
 

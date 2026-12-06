@@ -285,7 +285,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
                 outputSize
         );
         format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
-        format.setInteger(MediaFormat.KEY_BIT_RATE, videoBitrate);
+        format.setInteger(MediaFormat.KEY_BIT_RATE, Math.max(videoBitrate, 4000000));
         format.setInteger(MediaFormat.KEY_FRAME_RATE, videoFrameRate);
         format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1);
         return format;
