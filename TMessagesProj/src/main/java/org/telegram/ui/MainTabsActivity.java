@@ -116,9 +116,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private static final int INDEX_SETTINGS = 3;
     private static final int INDEX_CALLS = 4;
     private static final int INDEX_PROFILE = 5;
+    private static final int INDEX_MUSIC = 6;
 
     /** The tabs left to right: News before Chats, Contacts after it (only one of the two is shown). */
-    private static final int[] TABS_ORDER = {INDEX_NEWS, INDEX_CHATS, INDEX_CONTACTS, INDEX_SETTINGS, INDEX_CALLS, INDEX_PROFILE};
+    private static final int[] TABS_ORDER = {INDEX_NEWS, INDEX_CHATS, INDEX_CONTACTS, INDEX_SETTINGS, INDEX_CALLS, INDEX_MUSIC, INDEX_PROFILE};
 
     private int indexToPosition(int index) {
         switch (index) {
@@ -373,12 +374,13 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsView.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4));
         tabsView.setMaxWidth(dp(328 + DialogsActivity.MAIN_TABS_MARGIN * 2));
 
-        tabs = new GlassTabView[INDEX_PROFILE + 1];
+        tabs = new GlassTabView[INDEX_MUSIC + 1];
         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
         tabs[INDEX_NEWS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.NEWS, R.string.NewsTitle);
         tabs[INDEX_CONTACTS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CONTACTS, R.string.MainTabsContacts);
         tabs[INDEX_SETTINGS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.SETTINGS, R.string.Settings);
         tabs[INDEX_CALLS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CALLS, R.string.MainTabsCalls);
+        tabs[INDEX_MUSIC] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CALLS, R.string.MainTabsMusic);
         tabs[INDEX_PROFILE] = GlassTabView.createAvatar(context, resourceProvider, currentAccount, R.string.MainTabsProfile);
         tabs[INDEX_CHATS].setOnLongClickListener(this::openFoldersSelector);
         tabs[INDEX_CONTACTS].setOnLongClickListener(this::openContactsSelector);
@@ -389,13 +391,14 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsView.addTabToIgnoreClick(tabs[INDEX_NEWS]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_CONTACTS]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_CALLS]);
+        tabsView.addTabToIgnoreClick(tabs[INDEX_MUSIC]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_PROFILE]);
 
         for (final int index : TABS_ORDER) {
             final GlassTabView view = tabs[index];
 
             tabs[index].setOnClickListener(v -> {
-                if (index == INDEX_CALLS) {
+                if (index == INDEX_MUSIC) {
                     if (getParentActivity() != null) {
                         getParentActivity().startActivity(new android.content.Intent(getParentActivity(), LocalMusicActivity.class));
                     }
@@ -1163,8 +1166,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         if (tabsView != null) {
             tabsView.setViewVisible(tabs[INDEX_NEWS], newsTabShown, animated);
             tabsView.setViewVisible(tabs[INDEX_CONTACTS], !newsTabShown, animated);
-            tabsView.setViewVisible(tabs[INDEX_SETTINGS], true, animated);
-            tabsView.setViewVisible(tabs[INDEX_CALLS], true, animated);
+            tabsView.setViewVisible(tabs[INDEX_SETTINGS], !callsTabShown, animated);
+            tabsView.setViewVisible(tabs[INDEX_CALLS], callsTabShown, animated);
+            tabsView.setViewVisible(tabs[INDEX_MUSIC], true, animated);
         }
     }
 

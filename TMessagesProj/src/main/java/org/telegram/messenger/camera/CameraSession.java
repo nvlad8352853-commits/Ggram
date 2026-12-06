@@ -281,7 +281,8 @@ public class CameraSession {
                     params.setFlashMode(currentFlashMode);
                     params.setZoom((int) (currentZoom * maxZoom));
                     try {
-                        camera.setParameters(params);
+                        if (params != null && params.isVideoStabilizationSupported()) { params.setVideoStabilization(true); }
+            camera.setParameters(params);
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                         //
@@ -422,7 +423,8 @@ public class CameraSession {
                     params.setFlashMode(useTorch ? Camera.Parameters.FLASH_MODE_TORCH : currentFlashMode);
 
                     try {
-                        camera.setParameters(params);
+                        if (params != null && params.isVideoStabilizationSupported()) { params.setVideoStabilization(true); }
+            camera.setParameters(params);
                     } catch (Exception e) {
                         //
                     }

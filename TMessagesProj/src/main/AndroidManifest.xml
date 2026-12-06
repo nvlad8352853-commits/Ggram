@@ -744,12 +744,7 @@
             android:value="org.telegram.messenger.chromecast.ChromecastOptionsProvider" />
 
     
-        <activity android:name="org.telegram.ui.LocalMusicActivity" android:label="Ggram Музыка" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+        <activity android:name="org.telegram.ui.LocalMusicActivity" android:label="Музыка" android:exported="false" />
             <activity android:name="org.telegram.ui.VlessServerActivity" android:label="Свой сервер" android:exported="false" />
     </application>
 
